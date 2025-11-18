@@ -1,23 +1,21 @@
-import logo from './logo.svg';
 import './App.css';
+import { Routes, Route } from 'react-router-dom';
+import NavBar from './Components/NavBar';
+import Home from './Pages/Home';
+import Details from './Pages/Details';
+import Fav from './Pages/Fav';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="min-h-screen p-6 bg-white text-gray-600 text lg">
+        <NavBar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/fav" element={<Fav />} />
+           <Route path="/recipe-item/:id" element={<Details />} />
+        </Routes>
+      </div>
     </div>
   );
 }
